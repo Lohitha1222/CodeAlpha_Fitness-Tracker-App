@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Fitness Tracker</title>
+
+<style>
+body{
+font-family: Arial;
+background:#f4f6f9;
+text-align:center;
+}
+
+.container{
+width:500px;
+margin:auto;
+background:white;
+padding:20px;
+border-radius:10px;
+box-shadow:0 0 10px rgba(0,0,0,0.2);
+}
+
+input,select,button{
+width:90%;
+padding:10px;
+margin:8px;
+}
+
+button{
+background:#28a745;
+color:white;
+border:none;
+cursor:pointer;
+}
+
+button:hover{
+background:#218838;
+}
+
+.dashboard{
+margin-top:20px;
+background:#eef;
+padding:10px;
+border-radius:8px;
+}
+
+.record{
+background:#fafafa;
+margin:5px;
+padding:8px;
+border-radius:5px;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>🏃 Fitness Tracker App</h2>
+
+<input type="number" id="steps" placeholder="Steps">
+
+<input type="number" id="calories" placeholder="Calories Burned">
+
+<select id="exercise">
+<option>Running</option>
+<option>Walking</option>
+<option>Cycling</option>
+<option>Workout</option>
+</select>
+
+<input type="number" id="time" placeholder="Workout Time (minutes)">
+
+<button onclick="addData()">Add Record</button>
+
+<div class="dashboard">
+
+<h3>📊 Dashboard</h3>
+
+<p>Total Steps: <span id="totalSteps">0</span></p>
+<p>Total Calories: <span id="totalCalories">0</span></p>
+
+</div>
+
+<h3>📅 Activity Records</h3>
+<div id="records"></div>
+
+</div>
+
+<script>
+
+let records = JSON.parse(localStorage.getItem("fitnessData")) || [];
+
+function saveData(){
+localStorage.setItem("fitnessData",JSON.stringify(records));
+}
+
+function addData(){
+
+let steps = document.getElementById("steps").value;
+let calories = document.getElementById("calories").value;
+let exercise = document.getElementById("exercise").value;
+let time = document.getElementById("time").value;
+
+if(steps=="" || calories=="" || time==""){
+alert("Please fill all fields");
+return;
+}
+
+let record = {
+steps: Number(steps),
+calories: Number(calories),
+exercise: exercise,
+time: Number(time)
+};
+
+records.push(record);
+
+saveData();
+displayData();
+
+document.getElementById("steps").value="";
+document.getElementById("calories").value="";
+document.getElementById("time").value="";
+}
+
+function displayData(){
+
+let recordDiv = document.getElementById("records");
+recordDiv.innerHTML="";
+
+let totalSteps = 0;
+let totalCalories = 0;
+
+records.forEach((r)=>{
+
+totalSteps += r.steps;
+totalCalories += r.calories;
+
+recordDiv.innerHTML += `
+<div class="record">
+Exercise: ${r.exercise} |
+Steps: ${r.steps} |
+Calories: ${r.calories} |
+Time: ${r.time} min
+</div>
+`;
+
+});
+
+document.getElementById("totalSteps").innerText = totalSteps;
+document.getElementById("totalCalories").innerText = totalCalories;
+
+}
+
+displayData();
+
+</script>
+
+</body>
+</html>
